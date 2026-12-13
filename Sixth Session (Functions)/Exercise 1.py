@@ -1,23 +1,27 @@
-def prime_numbers(numbers):
+def is_prime(number):
+    if number < 2:
+        return False
 
-    result = []
+    for i in range(2, number):
+        if number % i == 0:
+            return False
 
-    for num in numbers:
-
-        if num > 1:
-
-            is_prime = True
-
-            for i in range(2, num):
-                if num % i == 0:
-                    is_prime = False
-
-            if is_prime:
-                result.append(num)
-
-    return result
+    return True
 
 
-numbers = [2, 4, 5, 8, 11, 13, 15, 17]
+def filter_primes(numbers):
+    prime_numbers = []
 
-print(prime_numbers(numbers))
+    for number in numbers:
+        if is_prime(number):
+            prime_numbers.append(number)
+
+    return prime_numbers
+
+
+# اجرای برنامه
+numbers = [2, 3, 4, 5, 6, 7, 8, 9, 11]
+
+result = filter_primes(numbers)
+
+print("Prime numbers:", result)

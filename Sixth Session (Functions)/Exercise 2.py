@@ -1,13 +1,13 @@
 products = [
-    {"name": "Book", "price": 50000},
-    {"name": "Pen", "price": 10000},
-    {"name": "Bag", "price": 200000},
-    {"name": "Pencil", "price": 5000}
+    ("Laptop", 30000000),
+    ("Mouse", 500000),
+    ("Keyboard", 1500000),
+    ("Monitor", 8000000)
 ]
 
 sorted_products = sorted(
     products,
-    key=lambda product: product["price"]
+    key=lambda product: product[1]
 )
 
 for product in sorted_products:

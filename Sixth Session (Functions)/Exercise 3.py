@@ -9,23 +9,34 @@ def calculate_tax(taxable_income):
         return 0
     elif taxable_income <= 20000000:
         return (taxable_income - 10000000) * 0.10
-    else:
-        return (10000000 * 0.10) + (taxable_income - 20000000) * 0.15
 
-def calculate_net_salary(base_salary, housing, grocery, ot_hours):
-    ot_pay = calculate_overtime(ot_hours)
-    gross = base_salary + housing + grocery + ot_pay
+    return (10000000 * 0.10) + (taxable_income - 20000000) * 0.15
+
+def calculate_net_salary(base_salary, housing, grocery, ot_hours, **kwargs):
+    overtime = calculate_overtime(ot_hours)
+    gross = base_salary + housing + grocery + overtime
+
     insurance = calculate_insurance(base_salary)
     tax = calculate_tax(base_salary + housing + grocery)
     deductions = insurance + tax
-    net = gross - deductions
-    return net
 
+    if kwargs.get("is_married") == True:
+        gross += 500000
 
-print(calculate_overtime(5))
+    children = kwargs.get("children", 0)
+    gross += children * 200000
 
-print(calculate_insurance(10000000))
+    net_salary = gross - deductions
 
-print(calculate_tax(15000000))
+    return net_salary
 
-print(calculate_net_salary(10000000, 2000000, 1000000, 5))
+result = calculate_net_salary(
+    12000000,
+    2000000,
+    1000000,
+    10,
+    is_married=True,
+    children=2
+)
+
+print("Net Salary:", result)
